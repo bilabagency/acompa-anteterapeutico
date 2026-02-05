@@ -4,6 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acompañamiento Terapéutico | Instituto Superior Jerárquicos</title>
+    
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '929848482722776');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=929848482722776&ev=PageView&noscript=1"
+    /></noscript>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -14,8 +30,8 @@
                 extend: {
                     fontFamily: { sans: ['Montserrat', 'sans-serif'] },
                     colors: {
-                        brandLavender: '#8B5CF6', /* Color estratégico para AT */
-                        brandBlue: '#3F51B5',     /* Identidad Jerárquicos */
+                        brandLavender: '#8B5CF6', 
+                        brandBlue: '#3F51B5',     
                         brandBg: '#F8FAFC',
                     },
                     borderRadius: { 'brand': '30px' }
@@ -76,7 +92,8 @@
                     Solo para ingresantes 2026 - Santa Fe y Zona
                 </span>
                 <h1 class="text-white text-4xl md:text-7xl font-extrabold leading-[1.1] mb-6 drop-shadow-lg">
-                    Estudiá Acompañamiento Terapéutico: <br>
+                    Estudiá Acompañamiento Terapéutico: 
+
                     <span class="text-white/90 font-light text-3xl md:text-5xl block mt-2">Tu salida laboral real en salud.</span>
                 </h1>
                 <p class="text-white/95 text-lg md:text-2xl font-medium mb-10 leading-relaxed max-w-2xl">
@@ -138,7 +155,7 @@
                 </div>
                 <div class="space-y-4">
                     <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto border border-white/20"><i data-lucide="monitor" class="float-icon"></i></div>
-                    <p class="text-xs font-bold uppercase">Cursado Flexible (Híbrido)</p>
+                    <p class="text-xs font-bold uppercase">Cursado híbrido</p>
                 </div>
                 <div class="space-y-4">
                     <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto border border-white/20"><i data-lucide="calendar" class="float-icon"></i></div>
@@ -226,8 +243,11 @@
             <button onclick="togglePopup(false)" class="absolute top-6 right-6 text-white/50 hover:text-white"><i data-lucide="x-circle"></i></button>
             <h3 class="text-2xl font-extrabold uppercase text-center mb-4">Descargar Programa</h3>
             <p class="text-white text-center italic text-sm mb-6 font-semibold">✨ Un asesor te contactará por WhatsApp en menos de 5 minutos.</p>
-            <form onsubmit="handleSubmit(event, '21d15ace-b785-473d-a17d-fc9bcf0325e8', 'Descarga Programa')" class="space-y-4">
-                <input type="text" name="full_name" placeholder="Nombre completo" class="w-full p-4 rounded-2xl bg-white/10 border border-white/20 text-white outline-none focus:bg-white focus:text-slate-800" required>
+            <form onsubmit="handleSubmit(event, 'a8fd3174-2e2f-489b-9294-1419a7ade7c2', 'Descarga Programa')" class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="text" name="first_name" placeholder="Nombre" class="p-4 rounded-2xl bg-white/10 border border-white/20 text-white outline-none focus:bg-white focus:text-slate-800" required>
+                    <input type="text" name="last_name" placeholder="Apellido" class="p-4 rounded-2xl bg-white/10 border border-white/20 text-white outline-none focus:bg-white focus:text-slate-800" required>
+                </div>
                 <input type="email" name="email" placeholder="Correo" class="w-full p-4 rounded-2xl bg-white/10 border border-white/20 text-white outline-none focus:bg-white focus:text-slate-800" required>
                 <input type="tel" name="phone" placeholder="Celular" class="w-full p-4 rounded-2xl bg-white/10 border border-white/20 text-white outline-none focus:bg-white focus:text-slate-800" required>
                 
@@ -290,8 +310,8 @@
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        firstName: form.first_name?.value || form.full_name?.value.split(' ')[0],
-                        lastName: form.last_name?.value || form.full_name?.value.split(' ')[1] || '',
+                        firstName: form.first_name.value,
+                        lastName: form.last_name.value,
                         email: form.email.value,
                         phone: phoneFinal,
                         interest: 'Tecnicatura Superior en Acompañamiento Terapéutico',
