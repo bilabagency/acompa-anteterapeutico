@@ -318,12 +318,13 @@
                         source: 'Landing Acompañante Terapéutico 2026'
                     })
                 });
-                alert('¡Datos recibidos! Un asesor te contactará por WhatsApp en breve.');
-                form.reset();
-                updateCaptchas();
-                if (type === 'Descarga Programa') togglePopup(false);
-            } catch (err) { alert('Error al enviar tus datos. Por favor intentá más tarde.'); }
-            finally { btn.innerText = originalText; btn.disabled = false; }
+                // Redirección directa al programa después del envío exitoso
+                window.location.href = 'https://acompananteterapeutico.carrerasjerarquicos.com/programa.html';
+            } catch (err) { 
+                alert('Error al enviar tus datos. Por favor intentá más tarde.'); 
+                btn.innerText = originalText; 
+                btn.disabled = false;
+            }
         }
     </script>
 </body>
