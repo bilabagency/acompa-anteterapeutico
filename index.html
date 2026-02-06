@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Acompañamiento Terapéutico | Instituto Superior Jerárquicos</title>
 
-  <!-- Meta Pixel -->
   <script>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -27,7 +26,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://player.vimeo.com/api/player.js"></script>
 
   <script>
     tailwind.config = {
@@ -59,28 +57,36 @@
       backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.4);
     }
-    .glass-card-dark {
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-    .video-container {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-      border-radius: 20px;
-    }
-    .video-container iframe {
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-    }
     @keyframes float {
       0% { transform: translateY(0px); }
       50% { transform: translateY(-10px); }
       100% { transform: translateY(0px); }
     }
     .float-icon { animation: float 3s ease-in-out infinite; }
+
+    /* Estilo Contenedor Reel (Efecto Celular) */
+    .instagram-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+      aspect-ratio: 9 / 16;
+      background: #fff;
+      border-radius: 45px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -12px rgba(139, 92, 246, 0.3);
+      border: 10px solid #fff;
+    }
+    .instagram-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .instruction-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%);
+      border: 2px solid #8B5CF6;
+    }
   </style>
 </head>
 
@@ -207,47 +213,52 @@
     </div>
   </section>
 
-  <section class="py-24 px-6 bg-slate-50">
-    <div class="max-w-4xl mx-auto text-center">
-      <div class="bg-white p-10 rounded-[40px] shadow-xl border-t-8 border-brandLavender mb-12">
+  <section class="py-24 px-6 bg-slate-50 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      
+      <div class="bg-white p-10 rounded-[40px] shadow-xl border-t-8 border-brandLavender mb-24 text-center">
         <h3 class="text-2xl md:text-4xl font-black text-brandBlue uppercase mb-4">Estudiá sin dejar tus actividades</h3>
         <p class="text-slate-500 mb-10 font-semibold italic text-lg">Previsibilidad horaria para que puedas trabajar mientras estudiás.</p>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left mb-12">
-          <div class="flex items-start gap-3">
-            <i data-lucide="check-circle" class="text-brandLavender shrink-0"></i>
-            <p class="font-semibold text-slate-700">Modalidad híbrida pensada para el que ya tiene responsabilidades.</p>
-          </div>
-
-          <div class="flex items-start gap-3">
-            <i data-lucide="check-circle" class="text-brandLavender shrink-0"></i>
-            <p class="font-semibold text-slate-700">Materias semipresenciales que optimizan tu tiempo.</p>
-          </div>
-
-          <div class="flex items-start gap-3">
-            <i data-lucide="check-circle" class="text-brandLavender shrink-0"></i>
-            <p class="font-semibold text-slate-700">Docentes con amplia experiencia en salud mental.</p>
-          </div>
-
-          <div class="flex items-start gap-3">
-            <i data-lucide="check-circle" class="text-brandLavender shrink-0"></i>
-            <p class="font-semibold text-slate-700">Convenios con centros de día y hospitales locales.</p>
-          </div>
-        </div>
-
         <div class="flex flex-col md:flex-row gap-4 justify-center">
-          <button onclick="togglePopup(true)" class="bg-brandLavender text-white font-extrabold py-4 px-8 rounded-full shadow-lg uppercase text-sm">
-            Descargar programa
-          </button>
-          <button onclick="scrollToId('contacto')" class="bg-transparent border-2 border-brandLavender text-brandLavender font-extrabold py-4 px-8 rounded-full hover:bg-brandLavender hover:text-white transition-all uppercase text-sm">
-            Quiero hablar con un asesor
-          </button>
+          <button onclick="togglePopup(true)" class="bg-brandLavender text-white font-extrabold py-4 px-8 rounded-full shadow-lg uppercase text-sm">Descargar programa</button>
+          <button onclick="scrollToId('contacto')" class="bg-transparent border-2 border-brandLavender text-brandLavender font-extrabold py-4 px-8 rounded-full hover:bg-brandLavender hover:text-white transition-all uppercase text-sm">Quiero hablar con un asesor</button>
         </div>
       </div>
 
-      <h2 class="text-3xl md:text-5xl font-extrabold text-brandBlue mb-12 uppercase">Testimonios de egresados</h2>
-      <div class="video-container shadow-2xl border-4 border-white">
-        <iframe id="video-egresados" src="https://player.vimeo.com/video/1160789146?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen" title="video testimonios"></iframe>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <div class="space-y-10 order-1">
+          <div class="space-y-4">
+            <h2 class="text-4xl md:text-6xl font-black text-brandBlue uppercase leading-[1.1]">
+              Testimonios de<br>
+              <span class="text-brandLavender">egresados</span>
+            </h2>
+            <div class="h-2 w-24 bg-brandLavender rounded-full"></div>
+          </div>
+          
+          <p class="text-slate-600 text-xl md:text-2xl font-medium leading-relaxed max-w-lg">
+            Conocé la experiencia real de quienes ya transformaron su futuro con nosotros.
+          </p>
+
+          <div class="instruction-card p-8 rounded-[40px] shadow-2xl relative border-2 border-brandLavender animate-pulse">
+            <div class="absolute -top-6 -left-6 w-12 h-12 bg-brandLavender text-white rounded-full flex items-center justify-center shadow-lg">
+              <i data-lucide="mouse-pointer-2"></i>
+            </div>
+            <div class="flex flex-col gap-3 text-left">
+              <p class="text-brandBlue font-black text-xl uppercase tracking-tighter">¡Importante!</p>
+              <p class="text-slate-700 font-bold text-lg leading-snug">
+                <span class="text-brandLavender">TOCÁ EL CENTRO DEL VIDEO</span> (o la imagen de la publicación) para iniciar la reproducción y activar el sonido.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative flex justify-center md:justify-end order-2">
+          <div class="absolute inset-0 bg-brandLavender/20 blur-[100px] rounded-full transform scale-75"></div>
+          
+          <div class="instagram-wrapper">
+            <iframe id="insta-reel" src="https://www.instagram.com/reel/DQNTYg0iYzi/embed/captioned/" allowtransparency="true" allowfullscreen="true" frameborder="0" scrolling="no"></iframe>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -278,20 +289,20 @@
         <p class="text-white mb-8 italic text-sm font-semibold">✨ Un asesor te contactará por WhatsApp en menos de 5 minutos.</p>
 
         <form onsubmit="handleSubmit(event, 'a8fd3174-2e2f-489b-9294-1419a7ade7c2', 'Consulta General')" class="space-y-4">
-          <div class="grid grid-cols-2 gap-4">
-            <input type="text" name="first_name" placeholder="Nombre" class="p-4 rounded-2xl bg-white/10 border border-white/20 text-white outline-none focus:bg-white focus:text-slate-800" required>
-            <input type="text" name="last_name" placeholder="Apellido" class="p-4 rounded-2xl bg-white/10 border border-white/20 text-white outline-none focus:bg-white focus:text-slate-800" required>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="text" name="first_name" placeholder="Nombre" class="p-4 rounded-2xl bg-white/10 border border-white/20 text-white outline-none focus:bg-white focus:text-slate-800 transition-all" required>
+            <input type="text" name="last_name" placeholder="Apellido" class="p-4 rounded-2xl bg-white/10 border border-white/20 text-white outline-none focus:bg-white focus:text-slate-800 transition-all" required>
           </div>
 
-          <input type="email" name="email" placeholder="Correo" class="w-full p-4 rounded-2xl bg-white/10 border border-white/20 text-white outline-none focus:bg-white focus:text-slate-800" required>
-          <input type="tel" name="phone" placeholder="Celular (Ej: 342 4123456)" class="w-full p-4 rounded-2xl bg-white/10 border border-white/20 text-white outline-none focus:bg-white focus:text-slate-800" required>
+          <input type="email" name="email" placeholder="Correo" class="w-full p-4 rounded-2xl bg-white/10 border border-white/20 text-white outline-none focus:bg-white focus:text-slate-800 transition-all" required>
+          <input type="tel" name="phone" placeholder="Celular (Ej: 342 4123456)" class="w-full p-4 rounded-2xl bg-white/10 border border-white/20 text-white outline-none focus:bg-white focus:text-slate-800 transition-all" required>
 
           <div class="bg-white/5 p-4 rounded-2xl border border-white/20 flex justify-between items-center">
-            <label class="captcha-label font-bold text-white/80">Cargando...</label>
-            <input type="number" name="captcha" class="w-20 p-2 rounded-xl bg-white/20 text-center text-white font-bold" required>
+            <label class="captcha-label font-bold text-white/80 text-lg">Cargando...</label>
+            <input type="number" name="captcha" class="w-24 p-2 rounded-xl bg-white/20 text-center text-white font-bold text-xl" required>
           </div>
 
-          <button type="submit" class="w-full bg-brandLavender text-white font-extrabold py-5 rounded-2xl shadow-xl hover:brightness-110 uppercase text-lg">
+          <button type="submit" class="w-full bg-brandLavender text-white font-black py-6 rounded-2xl shadow-xl hover:brightness-110 transition-all text-xl uppercase tracking-widest">
             Solicitar información ahora
           </button>
         </form>
@@ -300,13 +311,13 @@
   </section>
 
   <div id="popup" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-md z-[100] flex items-center justify-center px-4 overflow-y-auto">
-    <div class="bg-brandBlue p-8 rounded-[40px] max-w-xl w-full relative text-white shadow-2xl">
+    <div class="bg-brandBlue p-8 md:p-12 rounded-[40px] max-w-xl w-full relative text-white shadow-2xl my-10">
       <button onclick="togglePopup(false)" class="absolute top-6 right-6 text-white/50 hover:text-white">
         <i data-lucide="x-circle"></i>
       </button>
 
-      <h3 class="text-2xl font-extrabold uppercase text-center mb-4">Descargar Programa</h3>
-      <p class="text-white text-center italic text-sm mb-6 font-semibold">✨ Un asesor te contactará por WhatsApp en menos de 5 minutos.</p>
+      <h3 class="text-3xl font-extrabold uppercase text-center mb-4">Descargar Programa</h3>
+      <p class="text-white/70 text-center italic text-sm mb-8 font-semibold">✨ Un asesor te contactará por WhatsApp en menos de 5 minutos.</p>
 
       <form onsubmit="handleSubmit(event, 'a8fd3174-2e2f-489b-9294-1419a7ade7c2', 'Descarga Programa')" class="space-y-4">
         <div class="grid grid-cols-2 gap-4">
@@ -322,7 +333,7 @@
           <input type="number" name="captcha" class="w-20 p-2 rounded-xl bg-white/20 text-center font-bold" required>
         </div>
 
-        <button type="submit" class="w-full bg-brandLavender font-extrabold py-5 rounded-2xl shadow-xl uppercase">
+        <button type="submit" class="w-full bg-brandLavender text-white font-black py-5 rounded-2xl shadow-xl uppercase tracking-widest">
           Descargar ahora
         </button>
       </form>
@@ -333,7 +344,6 @@
     © 2026 Instituto Jerárquicos Santa Fe | Acompañamiento Terapéutico
   </footer>
 
-  <!-- ✅ Script integrado mejorado: event_id + event_source_url + _fbp + fbc -->
   <script>
     lucide.createIcons();
 
@@ -364,30 +374,13 @@
     }
 
     function buildFbc(fbclid) {
-      // Formato recomendado por Meta: fb.1.<timestamp>.<fbclid>
       return fbclid ? `fb.1.${Date.now()}.${fbclid}` : null;
     }
 
     function generateEventId() {
-      // UUID nativo + fallback robusto
       if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
       return 'evt_' + Date.now() + '_' + Math.random().toString(16).slice(2);
     }
-
-    /* =========================
-       VIDEO AUTOPLAY
-    ========================== */
-    const player = new Vimeo.Player(document.querySelector('#video-egresados'));
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          player.setVolume(1).then(() => player.play().catch(() => {}));
-        } else {
-          player.pause();
-        }
-      });
-    }, { threshold: 0.6 });
-    observer.observe(document.querySelector('.video-container'));
 
     function scrollToId(id) {
       window.scrollTo({ top: document.getElementById(id).offsetTop - 100, behavior: 'smooth' });
@@ -405,24 +398,20 @@
       e.preventDefault();
       const form = e.target;
 
-      // Captcha
       if (parseInt(form.captcha.value) !== currentCaptchaResult) {
         alert('El resultado de seguridad es incorrecto. Intentá de nuevo.');
         updateCaptchas();
         return;
       }
 
-      // UI
       const btn = form.querySelector('button');
       const originalText = btn.innerText;
       btn.innerText = 'PROCESANDO...';
       btn.disabled = true;
 
-      // Teléfono (mantengo tu lógica, solo la ordeno)
       const phoneRaw = form.phone.value.replace(/\D/g, '');
       const phoneFinal = phoneRaw.startsWith('54') ? phoneRaw : '54' + phoneRaw;
 
-      // Meta / CAPI vars
       const eventId = generateEventId();
       const fbp = getCookie('_fbp');
       const fbclid = getFbclid();
@@ -444,8 +433,6 @@
               interest: 'Tecnicatura Superior en Acompañamiento Terapéutico',
               source: 'Landing Acompañante Terapéutico 2026',
               formType: type,
-
-              // ✅ Campos extra para que tu workflow pueda mapear mejor en Meta CAPI
               eventId,
               fbp,
               fbc,
@@ -455,11 +442,16 @@
           }
         );
 
-        if (!response.ok) {
-          throw new Error('Webhook failed: ' + response.status);
+        if (!response.ok) throw new Error('Webhook failed');
+
+        if (typeof fbq !== 'undefined') {
+          fbq('track', 'Lead', {
+            content_name: 'Inscripción Acompañante Terapéutico 2026',
+            content_category: 'Educación Superior'
+          }, { eventID: eventId });
         }
 
-        // Redirección OK
+        alert('¡Excelente! Recibimos tus datos. Ahora te redirigimos al programa académico.');
         window.location.href = 'https://acompananteterapeutico.carrerasjerarquicos.com/programa.html';
       } catch (err) {
         console.error(err);
